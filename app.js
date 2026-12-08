@@ -6,7 +6,7 @@
   const CARD_STYLES = ['card-blue', 'card-yellow', 'card-mint', 'card-coral'];
   const DEFAULT_SETTINGS = {
     classroomName: 'NEXORA CLASSLINK',
-    teacherPassword: 'teacher123',
+    teacherPassword: '',
     apps: [
       { id: 'scratch', title: 'Scratch', description: 'Make stories, games and animations.', icon: '🐱', kind: 'external', url: 'https://scratch.mit.edu/', groups: [...GROUPS], style: 'card-blue' },
       { id: 'typing', title: 'Type Sprint', description: 'Warm up your fingers and practise typing.', icon: '⌨', kind: 'typing', url: '', groups: [...GROUPS], style: 'card-yellow' },
@@ -146,8 +146,28 @@
   function stopDrawing() { if (drawingState) drawingState.drawing = false; }
 
   function renderTeacherLogin() {
-    $('#teacher-content').innerHTML = `<div class="teacher-title"><p class="eyebrow">For grown-ups</p><h2 id="teacher-title">Teacher panel</h2><p>Manage the activities your learners see on this device.</p></div><form class="login-card" id="teacher-login-form"><label for="teacher-password">Teacher password</label><input class="text-input" id="teacher-password" type="password" autocomplete="current-password" placeholder="Enter password" required><p class="form-error" id="login-error"></p><button class="primary-action" type="submit">Open panel</button><p class="panel-note"><strong>First time here?</strong> The starter password is <code>teacher123</code>. Change it in Settings after signing in.</p></form>`;
+    if (!settings.teacherPassword) {
+      renderTeacherSetup();
+      return;
+    }
+    $('#teacher-content').innerHTML = `<div class="teacher-title"><p class="eyebrow">For grown-ups</p><h2 id="teacher-title">Teacher panel</h2><p>Manage the activities your learners see on this device.</p></div><form class="login-card" id="teacher-login-form"><label for="teacher-password">Teacher password</label><input class="text-input" id="teacher-password" type="password" autocomplete="current-password" placeholder="Enter password" required><p class="form-error" id="login-error"></p><button class="primary-action" type="submit">Open panel</button><p class="panel-note"><strong>Local setup:</strong> This password is stored only in this browser and is not secure authentication.</p></form>`;
     $('#teacher-login-form').addEventListener('submit', (event) => { event.preventDefault(); if ($('#teacher-password').value === settings.teacherPassword) renderTeacherPanel(); else $('#login-error').textContent = 'That password did not match. Please try again.'; });
+    focusFirst($('#teacher-content'));
+  }
+
+  function renderTeacherSetup() {
+    $('#teacher-content').innerHTML = `<div class="teacher-title"><p class="eyebrow">First-time setup</p><h2 id="teacher-title">Create teacher password</h2><p>Set a local password before opening classroom settings.</p></div><form class="login-card" id="teacher-setup-form"><label for="setup-password">Create password</label><input class="text-input" id="setup-password" type="password" autocomplete="new-password" minlength="4" required placeholder="At least 4 characters"><label for="setup-password-confirm">Confirm password</label><input class="text-input" id="setup-password-confirm" type="password" autocomplete="new-password" minlength="4" required placeholder="Type it again"><p class="form-error" id="setup-error"></p><button class="primary-action" type="submit">Save local password</button><p class="panel-note"><strong>Privacy note:</strong> This is a basic browser-local gate, not secure authentication. Do not use a sensitive password or store sensitive information here.</p></form>`;
+    $('#teacher-setup-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const password = $('#setup-password').value;
+      const confirmation = $('#setup-password-confirm').value;
+      if (password.length < 4) return $('#setup-error').textContent = 'Use at least 4 characters.';
+      if (password !== confirmation) return $('#setup-error').textContent = 'The passwords do not match.';
+      settings.teacherPassword = password;
+      saveSettings();
+      renderTeacherPanel();
+      showToast('Local teacher password saved.');
+    });
     focusFirst($('#teacher-content'));
   }
 

@@ -65,6 +65,10 @@ For the most child-friendly setup, use the Chrome **Open as window** shortcut an
    - **Draw Studio** — built-in drawing.
 4. Ask your teacher before opening a new website.
 
+## Teacher panel first-time setup
+
+The first teacher to open **Teacher panel** on a new browser will be asked to create a local password. No shared starter password is included in the public project. Choose a simple classroom-only password, store it safely with the teacher, and do not use it for sensitive information.
+
 ## Internet and offline notes
 
 Scratch and Code.org open external websites and require internet access. Type Sprint and Draw Studio run inside the portal after the page has loaded and do not need a database or student account. The teacher panel and group selection are stored locally in that browser.

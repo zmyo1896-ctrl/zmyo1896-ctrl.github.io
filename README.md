@@ -32,13 +32,9 @@ The server binds to `0.0.0.0`, so it can also be reached through an appropriate 
 
 ## Teacher panel
 
-Open **Teacher panel** in the top-right corner. The starter password is:
+Open **Teacher panel** in the top-right corner. On a new browser, the teacher creates a local password during first-time setup. No default password is shipped in the public source code. Settings are intentionally stored only in the browser used for the classroom device. This password is a convenience gate for the MVP, not a secure identity or authentication system; do not store sensitive information in this app.
 
-```text
-teacher123
-```
-
-Change it immediately in **Classroom settings**. Settings are intentionally stored only in the browser used for the classroom device. This password is a convenience gate for the MVP, not a secure identity or authentication system; do not store sensitive information in this app.
+For classroom setup, see [ACCESS-GUIDE.md](ACCESS-GUIDE.md).
 
 ## GitHub Pages deployment
 
@@ -46,8 +42,8 @@ This project is a static site, so it can be published directly from GitHub Pages
 
 ### Option A: GitHub Actions (recommended)
 
-1. Create a new GitHub repository named `nexora-classlink`.
-2. Copy the contents of this folder into the repository root and push to the default branch.
+1. Create a public GitHub repository named `USERNAME.github.io` (for this deployment: `zmyo1896-ctrl/zmyo1896-ctrl.github.io`).
+2. Copy the contents of this folder into the repository root and push to the `main` branch.
 3. In GitHub, open **Settings → Pages**.
 4. Under **Build and deployment**, choose **GitHub Actions**.
 5. Create a workflow using GitHub's static site deployment starter, or add `.github/workflows/pages.yml` with the following contents:
@@ -89,7 +85,7 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-6. The site will be available at `https://YOUR-USERNAME.github.io/nexora-classlink/` after the workflow finishes.
+6. For a User Pages repository, the site will be available at `https://USERNAME.github.io/` after the workflow finishes. This deployment is available at `https://zmyo1896-ctrl.github.io/`.
 
 ### Option B: Deploy from a branch
 
