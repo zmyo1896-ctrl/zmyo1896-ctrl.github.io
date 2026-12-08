@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NEXORA CLASSLINK is a simple classroom portal for primary school ICT learners.">
+  <title>NEXORA CLASSLINK</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NEXORA CLASSLINK home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span><strong id="classroom-name">NEXORA CLASSLINK</strong><small>Learn. Make. Explore.</small></span>
+      </a>
+      <button class="teacher-button" id="teacher-open" type="button"><span aria-hidden="true">⚙</span> Teacher panel</button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Your learning launchpad</p>
+          <h1 id="hero-title">Pick a class.<br><em>Choose an adventure.</em></h1>
+          <p class="hero-subtitle">Everything you need for ICT time is right here. Choose your class group, then tap an activity to begin.</p>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div>
+          <div class="hero-sticker sticker-star">★</div><div class="hero-sticker sticker-bolt">↯</div>
+          <div class="hero-planet"><span>✦</span></div>
+        </div>
+      </section>
+
+      <section class="group-section" aria-labelledby="group-title">
+        <div class="section-heading"><div><p class="eyebrow">Step one</p><h2 id="group-title">Which class are you in?</h2></div><span class="tiny-note">Your choice stays on this device</span></div>
+        <div class="group-picker" role="group" aria-label="Choose your primary class">
+          <button class="group-pill" data-group="Primary 1" type="button"><span class="group-number">01</span><span><strong>Primary 1</strong><small>Little explorers</small></span><span class="pill-arrow">→</span></button>
+          <button class="group-pill" data-group="Primary 2" type="button"><span class="group-number">02</span><span><strong>Primary 2</strong><small>Curious creators</small></span><span class="pill-arrow">→</span></button>
+          <button class="group-pill" data-group="Primary 3" type="button"><span class="group-number">03</span><span><strong>Primary 3</strong><small>Bright builders</small></span><span class="pill-arrow">→</span></button>
+        </div>
+      </section>
+
+      <section class="apps-section" aria-labelledby="apps-title">
+        <div class="section-heading app-heading"><div><p class="eyebrow">Step two</p><h2 id="apps-title">What shall we play today?</h2></div><div class="active-group" id="active-group" aria-live="polite"><span class="status-dot"></span><span>Choose a class above</span></div></div>
+        <div class="app-grid" id="app-grid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="empty-state"><span class="empty-icon">✦</span><h3>No activities yet</h3><p>Ask your teacher to add an activity for this class.</p></div>
+      </section>
+
+      <section class="tip-strip"><span class="tip-icon" aria-hidden="true">◎</span><p><strong>Little tip:</strong> Ask a teacher before opening a new website.</p><span class="tip-stars" aria-hidden="true">✦ ✦ ✦</span></section>
+    </main>
+
+    <footer class="site-footer"><span>NEXORA CLASSLINK</span><span>Made for curious minds <span aria-hidden="true">✦</span></span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="activity-modal" role="presentation">
+    <section class="modal activity-modal" role="dialog" aria-modal="true" aria-labelledby="activity-title">
+      <button class="modal-close" data-close-modal="activity-modal" type="button" aria-label="Close activity">×</button>
+      <div id="activity-content"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="teacher-modal" role="presentation">
+    <section class="modal teacher-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-title">
+      <button class="modal-close" data-close-modal="teacher-modal" type="button" aria-label="Close teacher panel">×</button>
+      <div id="teacher-content"></div>
+    </section>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

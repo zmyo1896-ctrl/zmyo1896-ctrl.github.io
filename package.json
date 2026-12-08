@@ -1,0 +1,9 @@
+{
+  "name": "nexora-classlink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight primary-school ICT classroom portal.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
