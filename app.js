@@ -73,7 +73,8 @@
   function openActivity(app) {
     if (app.kind === 'external') {
       if (!app.url) return showToast('This link is not configured yet.');
-      window.open(app.url, '_blank', 'noopener,noreferrer');
+      const newTab = window.open(app.url, '_blank', 'noopener,noreferrer');
+      if (!newTab) window.location.assign(app.url);
       return;
     }
     if (app.kind === 'typing') renderTypingActivity();
